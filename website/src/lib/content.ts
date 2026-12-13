@@ -14,11 +14,12 @@ const CATEGORY_DIR = /^\d+[_-]/;
 // Repo-relative paths of images that are unrelated to the notes and must not be placed.
 export const IGNORED_IMAGES: string[] = [];
 // Sidebar/home order (by folder slug) and display names for folders whose name isn't a good title.
-const CATEGORY_ORDER = ["fundamental-of-cloud", "aws", "azure", "gcp"];
+const CATEGORY_ORDER = ["fundamental-of-cloud", "aws", "azure", "gcp", "digitalocean"];
 const CATEGORY_TITLES: Record<string, string> = {
     "fundamental-of-cloud": "Fundamentals of Cloud Computing",
     azure: "Microsoft Azure",
     gcp: "Google Cloud (GCP)",
+    digitalocean: "DigitalOcean",
 };
 const ACRONYMS = new Set(
     "aws api apis cli ec2 s3 iam sns sqs dns vpc gcp xss csrf cors http https url sdk json ssl tls cdn ttl iac".split(
