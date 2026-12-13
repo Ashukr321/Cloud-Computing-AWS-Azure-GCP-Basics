@@ -2,7 +2,7 @@
 
 **DigitalOcean** is a developer-focused cloud provider, founded in 2011 and based in New York. It offers fewer services than AWS, Azure or GCP, but they are simpler to use, priced with flat monthly rates, and well suited to startups, side projects, small teams and learning. Its virtual machines are called **Droplets**.
 
-Start with [Create a DigitalOcean account](./01_Getting_Started/00-create-a-digitalocean-account.md), then launch your first server with [Droplets](./01_Getting_Started/01-droplets.md). For a glossary of terms (Volumes, Spaces, Reserved IPs, slugs...) with their AWS equivalents, see [DigitalOcean key terminologies](./01_Getting_Started/02-key-terminologies.md).
+Start with [Create a DigitalOcean account](./01_Getting_Started/00-create-a-digitalocean-account.md), then launch your first server with [Droplets](./01_Getting_Started/01-droplets.md). For a glossary of terms (Volumes, Spaces, Reserved IPs, slugs...) with their AWS equivalents, see [DigitalOcean key terminologies](./01_Getting_Started/02-key-terminologies.md). To find your way around the dashboard and its **Create** menu, see [DigitalOcean Control Panel](./01_Getting_Started/03-digitalocean-control-panel.md).
 
 ## What DigitalOcean offers
 
