@@ -59,3 +59,7 @@ Now go back and paste the url
 Congratulations you do it
 
 ![Static Website Hosting on S3 — figure 15](./images/static-website-hosting-on-s3-15.png)
+
+## Next step: add HTTPS and a CDN
+
+S3 website hosting has no HTTPS on a custom domain and needs a public bucket. Put [CloudFront](../05_Networking/cloudfront.md) in front of the bucket for HTTPS, a private bucket and faster global delivery.
