@@ -206,12 +206,109 @@ aws s3 sync ./build s3://my-site-bucket --delete
 aws cloudfront create-invalidation --distribution-id E1ABCDEF2GHIJK --paths "/*"
 ```
 
-## Pricing (quick view)
+## Pricing
 
-- **Always-free tier:** 1 TB data transfer out + 10 million requests per month.
-- After that, pay per GB transferred and per 10,000 requests (varies by region).
-- Data from S3/EC2 **to** CloudFront is free.
-- Invalidations: first 1,000 paths/month free.
+CloudFront has **two ways to pay**. You can choose per distribution and mix them.
+
+```mermaid
+flowchart TB
+    P["CloudFront pricing"] --> PAYG["💳 Pay-as-you-go<br/>pay per GB + per request"]
+    P --> FLAT["📦 Flat-rate plan<br/>fixed monthly price, no overages"]
+    PAYG --> F1["Always-free tier<br/>1 TB + 10M requests / month"]
+    FLAT --> F2["Free · Pro · Business · Premium<br/>bundles WAF, DDoS, Route 53, S3 credits"]
+```
+
+### 1. Pay-as-you-go (classic)
+
+**Always free, every month:** 1 TB data transfer out, 10 million HTTP/HTTPS requests, 2 million CloudFront Functions invocations.
+
+Beyond that you pay for **data transfer out to users** (cheaper per GB as volume grows) and **requests**. Approximate on-demand rates:
+
+| Data transfer out (per month) | US / Europe | India |
+|---|---|---|
+| First 10 TB | $0.085 / GB | $0.109 / GB |
+| Next 40 TB | $0.080 / GB | $0.085 / GB |
+| Next 100 TB | $0.060 / GB | $0.082 / GB |
+| Over 150 TB | $0.040 → $0.020 / GB (tiered) | lower tiers apply |
+
+| Other charges | Price |
+|---|---|
+| HTTPS requests (US/Europe) | ~$0.010 per 10,000 |
+| HTTP requests (US/Europe) | ~$0.0075 per 10,000 |
+| Data from AWS origins (S3, EC2, ALB) **to** CloudFront | **Free** |
+| Invalidations | First 1,000 paths/month free, then $0.005 per path |
+| CloudFront Functions | $0.10 per 1 million invocations |
+| Lambda@Edge | $0.60 per 1 million requests + compute time |
+| Origin Shield | ~$0.0075–0.009 per 10,000 requests reaching it |
+| Custom SSL certificate (SNI, ACM) | **Free** |
+| Dedicated-IP SSL (legacy clients) | $600 / month |
+
+Exact rates differ by region (Japan, South America, Australia cost more); see the [official pricing page](https://aws.amazon.com/cloudfront/pricing/).
+
+**Worked example** (US/Europe, one month): 3 TB out + 20 million HTTPS requests
+
+| Item | Calculation | Cost |
+|---|---|---|
+| Data transfer | (3,000 GB − 1,000 GB free) × $0.085 | $170.00 |
+| Requests | (20M − 10M free) ÷ 10,000 × $0.010 | $10.00 |
+| **Total** | | **≈ $180 / month** |
+
+A small portfolio or student site (under 1 TB and 10M requests) costs **$0**.
+
+### 2. Flat-rate plans (newer)
+
+One fixed monthly price that bundles CloudFront with **AWS WAF, DDoS protection, Route 53 DNS, CloudWatch Logs and S3 storage credits**, with **no overage charges** even during traffic spikes or attacks.
+
+| Plan | Price / month | Included requests | Included data transfer | Good for |
+|---|---|---|---|---|
+| **Free** | $0 | 1 million | 100 GB | Hobby / learning projects |
+| **Pro** | $15 | 10 million | 50 TB | Small businesses, blogs, portfolios |
+| **Business** | $200 | 125 million | 50 TB | Growing apps, e-commerce |
+| **Premium** | from $1,000 | 500 million+ | 50 TB+ (configurable up to 600 TB) | High-traffic, mission-critical sites |
+
+Source: [CloudFront flat-rate pricing plans (AWS docs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html). Going over the allowance never adds charges; check the docs for what happens to traffic in that case.
+
+### Which should you pick?
+
+- **Learning / tiny site** → Pay-as-you-go (stays inside the free tier) or the Free plan.
+- **Predictable budget, want WAF + DDoS included** → Pro or Business flat-rate.
+- **Very high or very variable traffic, custom contracts** → Pay-as-you-go, optionally with a CloudFront Security Savings Bundle or private pricing.
+
+### Cost-saving tips
+
+- Raise the **cache hit ratio** (long TTLs for static files, versioned file names) — fewer origin fetches.
+- Use **versioned file names** instead of `/*` invalidations on every deploy.
+- Enable **compression** (Gzip/Brotli) — fewer GB transferred.
+- Use **Price Class 100/200** to skip the most expensive edge regions if your users aren't there.
+- Set an **AWS Budget alert** so a traffic spike doesn't surprise you.
+
+## Alternatives to CloudFront
+
+| CDN | Free plan | Paid pricing (approx.) | Edge locations | Best for |
+|---|---|---|---|---|
+| **Amazon CloudFront** | 1 TB + 10M req/month, or $0 flat plan | ~$0.085/GB, or flat $15–$1,000+/month | 600+ PoPs | Apps already on AWS (S3, ALB, Lambda) |
+| **Cloudflare** | Yes, **unlimited bandwidth** | Flat plans: Pro ~$20–25, Business ~$200–250/month | 330+ cities | Any site; best free tier, DNS + security in one |
+| **Azure Front Door / Azure CDN** | No | Standard ~$35/month base + per-GB | 190+ PoPs | Apps on Microsoft Azure |
+| **Google Cloud CDN** | No | ~$0.02–0.08/GB + cache-fill fees | 100+ locations | Apps on Google Cloud (with a load balancer) |
+| **Fastly** | Free trial credit | Usage-based, ~$0.12/GB, minimums for contracts | 90+ PoPs | Instant purge, programmable edge (VCL / Compute) |
+| **Akamai** | No | Enterprise contracts | 4,000+ PoPs | Large enterprises, media, banking |
+| **Bunny.net** | 14-day trial | ~$0.01–0.06/GB, pay-as-you-go | 120+ PoPs | Cheapest simple CDN for images and video |
+| **Vercel / Netlify (built-in CDN)** | Yes, hobby tier | Included in platform plans | Global | Frontend frameworks (Next.js, React) without managing a CDN |
+
+```mermaid
+flowchart TB
+    Q{"Where is your app hosted?"} -->|"AWS"| CF["Amazon CloudFront"]
+    Q -->|"Azure"| AZ["Azure Front Door"]
+    Q -->|"Google Cloud"| GC["Google Cloud CDN"]
+    Q -->|"Anywhere / small budget"| CL["Cloudflare (free plan)"]
+    Q -->|"Next.js / static frontend"| VN["Vercel / Netlify"]
+    Q -->|"Heavy video / image traffic, low cost"| BN["Bunny.net"]
+    Q -->|"Huge enterprise scale"| AK["Akamai / Fastly"]
+```
+
+**Rule of thumb:** use the CDN of the cloud your app already runs on — transfer from origin to CDN is usually free inside the same provider, and setup (certificates, IAM, logs) is simpler. Use **Cloudflare** when you want the best free tier or a provider-neutral CDN.
+
+> Third-party prices change often; check each provider's pricing page before deciding.
 
 ## Common use cases
 
@@ -232,4 +329,7 @@ aws cloudfront create-invalidation --distribution-id E1ABCDEF2GHIJK --paths "/*"
 - **How do you keep the S3 bucket private?** Use Origin Access Control (OAC) and a bucket policy that only allows CloudFront.
 - **Why must the ACM certificate be in us-east-1?** CloudFront is a global service and only reads certificates from us-east-1.
 - **Users see old files after a deploy — fix?** Create an invalidation (`/*`) or use versioned file names (`app.3f9c.js`).
+- **How is CloudFront billed?** Pay-as-you-go (per GB out + per 10,000 requests, 1 TB + 10M requests free monthly) or a flat-rate monthly plan with no overages.
+- **Is S3 → CloudFront data transfer charged?** No, transfer from AWS origins to CloudFront is free.
+- **Alternatives to CloudFront?** Cloudflare, Azure Front Door, Google Cloud CDN, Fastly, Akamai, Bunny.net.
 - **CloudFront vs S3 Transfer Acceleration?** CloudFront speeds up downloads to users; Transfer Acceleration speeds up uploads into S3.
