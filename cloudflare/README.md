@@ -4,7 +4,7 @@
 
 Unlike AWS, Azure or GCP, you usually **don't move your servers to Cloudflare**. Your app stays where it is (AWS, DigitalOcean, your own server), and Cloudflare acts as a **reverse proxy** between users and that server.
 
-Start with [Add your domain to Cloudflare](./01_Getting_Started/00-add-your-domain-to-cloudflare.md), then go deep with [How Cloudflare works](./01_Getting_Started/01-how-cloudflare-works.md). For every term you'll meet (zone, proxied, Ray ID, SSL modes, 52x errors…), see [Cloudflare key terminologies](./01_Getting_Started/02-key-terminologies.md). To put Cloudflare in front of an S3 bucket, see [S3 + Cloudflare CDN](./01_Getting_Started/03-s3-with-cloudflare-cdn.md).
+Start with [Create a Cloudflare account](./01_Getting_Started/00-create-a-cloudflare-account.md), then [Add your domain to Cloudflare](./01_Getting_Started/01-add-your-domain-to-cloudflare.md), then go deep with [How Cloudflare works](./01_Getting_Started/02-how-cloudflare-works.md). For every term you'll meet (zone, proxied, Ray ID, SSL modes, 52x errors…), see [Cloudflare key terminologies](./01_Getting_Started/03-key-terminologies.md). To put Cloudflare in front of an S3 bucket, see [S3 + Cloudflare CDN](./01_Getting_Started/04-s3-with-cloudflare-cdn.md).
 
 ```mermaid
 flowchart LR

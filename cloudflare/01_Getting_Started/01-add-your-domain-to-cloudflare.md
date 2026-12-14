@@ -18,7 +18,7 @@ flowchart LR
 
 ## Steps
 
-1. **Sign up** at <https://dash.cloudflare.com/sign-up> and verify your email.
+1. **Sign up** and verify your email (see [Create a Cloudflare account](./00-create-a-cloudflare-account.md)).
 2. Click **Add a domain** → type your root domain (`example.com`, not `www.example.com`) → keep **Quick scan for DNS records** on → **Continue**.
 3. Choose the **Free** plan.
 4. **Review DNS records.** Cloudflare imports the records it finds. Check that your important ones are there:

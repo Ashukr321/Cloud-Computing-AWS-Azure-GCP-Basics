@@ -11,7 +11,7 @@ flowchart LR
 
 ## Requirements
 
-- Your domain uses Cloudflare nameservers (see [Add your domain to Cloudflare](./00-add-your-domain-to-cloudflare.md)).
+- Your domain uses Cloudflare nameservers (see [Add your domain to Cloudflare](./01-add-your-domain-to-cloudflare.md)).
 - The **bucket name must exactly match the hostname**: for `assets.example.com`, the bucket is `assets.example.com`. S3 finds the bucket from the `Host` header; any other name gives `NoSuchBucket`.
 
 ## Steps
