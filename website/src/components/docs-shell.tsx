@@ -172,7 +172,7 @@ export function DocsShell({
                         <Moon className="size-4 dark:hidden" />
                     </button>
                 </header>
-                <main className="flex-1 wrap-break-word [zoom:var(--zoom,100%)]">
+                <main className="flex-1 [zoom:var(--zoom,100%)] wrap-break-word">
                     {children}
                 </main>
             </div>
