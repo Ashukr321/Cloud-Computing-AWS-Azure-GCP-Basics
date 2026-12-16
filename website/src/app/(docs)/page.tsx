@@ -76,7 +76,7 @@ export default function Home() {
                         </div>
                         <Link
                             href={`/docs/${featured.docs[0].slug}`}
-                            className="inline-flex shrink-0 items-center gap-2 rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-500"
+                            className="inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-500"
                         >
                             Begin the fundamentals{" "}
                             <ArrowRight className="size-4" />

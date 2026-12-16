@@ -20,7 +20,7 @@ export function Faq({
 
     return (
         <section className="mt-12" aria-labelledby={`${baseId}-title`}>
-            <div className="mb-4 flex items-end justify-between gap-4">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
                 <h2
                     id={`${baseId}-title`}
                     className="text-2xl font-bold tracking-tight"

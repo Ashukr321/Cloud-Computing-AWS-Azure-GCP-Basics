@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { SwRegister } from "@/components/sw-register";
 import { site } from "@/lib/site";
+import { MAX_ZOOM, MIN_ZOOM, ZOOM_STEP } from "@/lib/zoom";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -46,6 +47,9 @@ export const viewport: Viewport = {
 // Dark by default; runs before paint so there is no theme flash.
 const themeScript = `try{document.documentElement.classList.toggle("dark",localStorage.getItem("theme")!=="light")}catch(e){document.documentElement.classList.add("dark")}`;
 
+// Runs before paint so the page does not jump; invalid saved values are ignored.
+const zoomScript = `try{const z=Number(localStorage.getItem("zoom"));if(z>=${MIN_ZOOM}&&z<=${MAX_ZOOM}&&z%${ZOOM_STEP}===0)document.documentElement.style.setProperty("--zoom",z+"%")}catch(e){}`;
+
 export default function RootLayout({
     children,
 }: {
@@ -60,6 +64,9 @@ export default function RootLayout({
             <body className="min-h-dvh font-sans">
                 <Script id="theme" strategy="beforeInteractive">
                     {themeScript}
+                </Script>
+                <Script id="zoom" strategy="beforeInteractive">
+                    {zoomScript}
                 </Script>
                 {children}
                 <SwRegister />

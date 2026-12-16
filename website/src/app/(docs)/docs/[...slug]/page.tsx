@@ -160,7 +160,7 @@ export default async function DocPage({ params }: Props) {
                 </section>
             ))}
 
-            <nav className="mt-12 grid gap-4 border-t border-zinc-200 pt-6 sm:grid-cols-2 dark:border-zinc-800">
+            <nav className="mt-12 grid grid-cols-1 gap-4 border-t border-zinc-200 pt-6 sm:grid-cols-2 dark:border-zinc-800">
                 {prev ? (
                     <Link
                         href={`/docs/${prev.slug}`}

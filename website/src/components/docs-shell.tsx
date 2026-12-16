@@ -7,6 +7,7 @@ import { Cloud, Moon, PanelLeft, Search, Sun, X } from "lucide-react";
 import type { NavCategory } from "@/lib/nav";
 import { Sidebar } from "./sidebar";
 import { SearchDialog } from "./search-dialog";
+import { ZoomControls } from "./zoom-controls";
 
 const noopSubscribe = () => () => {};
 const getModKey = () =>
@@ -149,6 +150,7 @@ export function DocsShell({
                             {modKey} K
                         </kbd>
                     </button>
+                    <ZoomControls />
                     <button
                         type="button"
                         aria-label="Toggle theme"
@@ -164,13 +166,15 @@ export function DocsShell({
                                 );
                             } catch {}
                         }}
-                        className="ml-auto rounded-md p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="rounded-md p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                     >
                         <Sun className="hidden size-4 dark:block" />
                         <Moon className="size-4 dark:hidden" />
                     </button>
                 </header>
-                <main className="flex-1">{children}</main>
+                <main className="flex-1 wrap-break-word [zoom:var(--zoom,100%)]">
+                    {children}
+                </main>
             </div>
 
             <SearchDialog
